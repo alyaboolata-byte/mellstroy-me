@@ -61,7 +61,12 @@ const ICON_PATHS = {
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   chevron: 'm6 9 6 6 6-6',
   menu: 'M4 6h16M4 12h16M4 18h16',
-  plus: 'M5 12h14M12 5v14'
+  plus: 'M5 12h14M12 5v14',
+  home: 'M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z',
+  gift: 'M4 10h16v10H4zM3 6h18v4H3zM12 6v14M12 6c-2.5 0-5-1-5-3 0-1.2 1-2 2.4-2C11.5 1 12 6 12 6Zm0 0s.5-5 2.6-5C16 1 17 1.8 17 3c0 2-2.5 3-5 3Z',
+  trophy: 'M8 4h8v5a4 4 0 0 1-8 0V4Zm-3 1H3v2a4 4 0 0 0 4 4m12-6h2v2a4 4 0 0 1-4 4m-5 2v4m-4 3h8',
+  chat: 'M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z',
+  search: 'm21 21-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z'
 };
 const icon = name => `<svg class="icon icon-${name}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${ICON_PATHS[name]}"></path></svg>`;
 const link = (href, label, cls = '') => `<a href="${esc(href)}" class="${cls}">${esc(label)}</a>`;
@@ -82,7 +87,12 @@ function langSwitcher(lang, segment) {
 
 function header(lang, segment) {
   const c = COPY[lang];
-  return `<header class="site-header"><div class="shell header-inner"><a href="${base(lang)}" class="brand" aria-label="Mellstroy"><img src="/assets/favicon.webp" width="46" height="46" alt=""><span>MELLSTROY</span></a><nav class="desktop-nav" aria-label="Navigation"><a href="${local(lang)}#offers">${esc(c.nav[0])}</a><a href="${local(lang)}#games">${esc(c.nav[1])}</a><a href="${local(lang,topicPath('login'))}">${esc(c.nav[2])}</a><a href="${local(lang)}#articles">${esc(c.nav[3])}</a></nav><div class="header-actions">${langSwitcher(lang,segment)}<button class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-button>${icon('menu')}</button></div></div><nav id="mobile-menu" class="mobile-menu" hidden>${c.nav.map((name,i)=>`<a href="${[local(lang)+'#offers',local(lang)+'#games',local(lang,topicPath('login')),local(lang)+'#articles'][i]}">${esc(name)}</a>`).join('')}</nav></header>`;
+  return `<header class="site-header"><div class="shell header-inner"><a href="${base(lang)}" class="brand" aria-label="Mellstroy"><img src="/assets/favicon.webp" width="46" height="46" alt=""><span>MELLSTROY</span></a><nav class="desktop-nav" aria-label="Navigation"><a href="${local(lang)}#offers">${esc(c.nav[0])}</a><a href="${local(lang)}#games">${esc(c.nav[1])}</a><a href="${local(lang)}#articles">${esc(c.nav[3])}</a></nav><div class="header-actions">${langSwitcher(lang,segment)}${link(local(lang,topicPath('login')),c.topicNames.login,'header-login')}${external(c.register,'header-register')}<button class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-button>${icon('menu')}</button></div></div><nav id="mobile-menu" class="mobile-menu" hidden>${c.nav.map((name,i)=>`<a href="${[local(lang)+'#offers',local(lang)+'#games',local(lang,topicPath('login')),local(lang)+'#articles'][i]}">${esc(name)}</a>`).join('')}</nav></header>`;
+}
+
+function sideRail(lang) {
+  const c=COPY[lang];
+  return `<aside class="side-rail" aria-label="Mellstroy Casino"><div class="online"><i></i><span>ONLINE</span><strong>2 184</strong></div><nav><a class="active" href="${base(lang)}">${icon('home')}<span>${esc(c.nav[1])}</span></a><a href="${local(lang)}#offers">${icon('gift')}<span>${esc(c.offersTitle)}</span></a><a href="${local(lang,topicPath('promo'))}">${icon('trophy')}<span>${esc(c.topicNames.promo)}</span></a><a href="${local(lang)}#articles">${icon('search')}<span>${esc(c.nav[3])}</span></a></nav><div class="rail-promo"><b>MELL APP</b><p>${esc(c.featuredText)}</p>${link(local(lang,topicPath('app')),c.topicNames.app)}</div><a class="rail-support" href="${local(lang,topicPath('safety'))}">${icon('chat')}<span>24/7</span></a></aside>`;
 }
 
 function footer(lang) {
@@ -107,17 +117,17 @@ function head(lang,segment,title,description,ogImage='/assets/favicon.webp') {
 }
 
 function page(lang,segment,title,description,body,ogImage) {
-  return `${head(lang,segment,title,description,ogImage)}<body><noscript><div><img src="https://mc.yandex.ru/watch/114256775" style="position:absolute;left:-9999px" alt=""></div></noscript>${header(lang,segment)}<main>${body}</main>${footer(lang)}${stickyActions(lang)}</body></html>`;
+  return `${head(lang,segment,title,description,ogImage)}<body><noscript><div><img src="https://mc.yandex.ru/watch/114256775" style="position:absolute;left:-9999px" alt=""></div></noscript>${header(lang,segment)}${sideRail(lang)}<main>${body}</main>${footer(lang)}${stickyActions(lang)}</body></html>`;
 }
 
 function home(lang) {
   const c=COPY[lang], geo=geoText(lang);
-  const hero = `<section class="hero"><div class="shell brand-intro"><p class="eyebrow">MELLSTROY CASINO</p><h1>${esc(c.heroTitle)}</h1><p class="hero-lead">${esc(c.heroText)}</p><div class="hero-actions">${external(c.cta)}${link(local(lang,topicPath('registration')),c.register,'btn btn-outline')}</div></div></section>`;
+  const hero = `<section class="hero"><div class="shell casino-hero"><div class="hero-copy"><p class="eyebrow">MELLSTROY CASINO · 2026</p><h1>${esc(c.heroTitle)}</h1><p class="hero-lead">${esc(c.heroText)}</p><div class="hero-actions">${external(c.cta)}${link(local(lang,topicPath('registration')),c.register,'btn btn-outline')}</div><div class="hero-trust"><span>18+</span><b>Быстрый вход</b><b>Поддержка 24/7</b></div></div><a class="hero-visual" href="${esc(DESTINATION_URL)}" rel="nofollow sponsored noopener noreferrer"><img src="${offerImage(lang,OFFERS[0])}" width="1672" height="941" alt="${esc(c.offersTitle)}"><span>${esc(c.cta)}${icon('arrow')}</span></a></div></section>`;
   const brandEntity = `<section class="section brand-entity"><div class="shell"><h2>${esc(c.heroTitle)}</h2><p>${esc(c.brandText||c.description)}</p><div class="hero-actions">${external(c.cta)}${link(local(lang,topicPath('login')),c.topicNames.login,'btn btn-outline')}</div></div></section>`;
   const offers = `<section id="offers" class="section offers"><div class="shell"><h2>${esc(c.offersTitle)}</h2>${bannerRow(lang)}</div></section>`;
   const overview = `<section class="section overview"><div class="shell"><span class="overline">${esc(c.overviewTitle)}</span><div class="overview-grid"><h2>${esc(c.overviewTitle)}</h2><p>${esc(c.overviewLead)}</p></div><div class="steps">${c.steps.map(([,title,text])=>`<article><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('')}</div></div></section>`;
   const geoCluster = `<section class="section geo-cluster"><div class="shell"><span class="overline">${esc(geo.market)} / ${esc(geo.currency)}</span><div class="geo-grid"><div><h2>${esc(geo.title)}</h2><p>${esc(geo.lead)}</p></div><article><h3>${esc(c.topicNames.payments)}</h3><p>${esc(geo.check)}</p>${link(local(lang,topicPath('payments')),c.details,'text-link')}</article></div></div></section>`;
-  const games = `<section id="games" class="section games"><div class="shell"><h2>${esc(c.featuredTitle)}</h2><p>${esc(c.featuredText)}</p><div class="game-links">${OFFERS.slice(2,6).map(o=>link(local(lang,offerPath(o.id)),offerName(lang,o),'game-pill')).join('')}</div></div></section>`;
+  const games = `<section id="games" class="section games"><div class="shell"><div class="section-heading"><div><span class="overline">MELL ORIGINALS</span><h2>${esc(c.featuredTitle)}</h2><p>${esc(c.featuredText)}</p></div>${link(local(lang,topicPath('casino')),c.details,'text-link')}</div><div class="game-showcase">${OFFERS.slice(2).map((o,i)=>`<a class="game-card game-card-${i%3}" href="${local(lang,offerPath(o.id))}"><img src="${offerImage(lang,o)}" loading="lazy" width="1672" height="940" alt="${esc(offerName(lang,o))}"><span><b>${esc(offerName(lang,o))}</b><small>MELLSTROY · ${esc(o.percent)}</small></span></a>`).join('')}</div></div></section>`;
   const articles = `<section id="articles" class="section articles"><div class="shell"><span class="overline">${esc(c.nav[3])}</span><div class="section-heading"><div><h2>${esc(c.articlesTitle)}</h2><p>${esc(c.articlesLead)}</p></div></div><div class="article-grid">${TOPICS.map(id=>`<a href="${local(lang,topicPath(id))}" class="article-link"><h3>${esc(c.topicNames[id])}</h3><p>${esc(c.topicBody[id][0])}</p><b>${icon('external')}</b></a>`).join('')}</div></div></section>`;
   const intent = `<section class="section intent-coverage"><div class="shell"><h2>${esc(c.heroTitle)}</h2><div class="intent-grid">${TOPICS.map(id=>`<article><h3>${esc(c.topicNames[id])}</h3>${c.topicBody[id].slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}<a href="${local(lang,topicPath(id))}">${esc(c.details)}</a></article>`).join('')}</div></div></section>`;
   const faq = `<section class="section faq"><div class="shell faq-layout"><div><span class="overline">FAQ</span><h2>${esc(c.faqTitle)}</h2></div><div>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}${icon('plus')}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>`;
