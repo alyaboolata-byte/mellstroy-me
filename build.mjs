@@ -159,7 +159,7 @@ fs.cpSync(path.join(ROOT,'assets'),path.join(DIST,'assets'),{recursive:true});
 for (const name of ['styles.css','script.js','104d35d9cda7b4335046104b8265bf54.txt']) fs.copyFileSync(path.join(ROOT,name),path.join(DIST,name));
 const segments=['',...OFFERS.map(o=>offerPath(o.id)),...TOPICS.map(topicPath)];
 // Keep every locale live and linked, but concentrate crawl demand on the strongest markets.
-const SITEMAP_FULL_LANGS = new Set(['ru','en','de','pl','pt']);
+const SITEMAP_FULL_LANGS = new Set(['ru']);
 const sitemapEntries = LANGS.flatMap(([lang]) =>
   (SITEMAP_FULL_LANGS.has(lang) ? segments : ['']).map(segment => [lang, segment])
 );
