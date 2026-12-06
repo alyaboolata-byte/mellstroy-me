@@ -124,6 +124,7 @@ function home(lang) {
   const c=COPY[lang], geo=geoText(lang);
   const hero = `<section class="hero"><div class="shell casino-hero"><div class="hero-copy"><p class="eyebrow">MELLSTROY CASINO · 2026</p><h1>${esc(c.heroTitle)}</h1><p class="hero-lead">${esc(c.heroText)}</p><div class="hero-actions">${external(c.cta)}${link(local(lang,topicPath('registration')),c.register,'btn btn-outline')}</div><div class="hero-trust"><span>18+</span><b>Быстрый вход</b><b>Поддержка 24/7</b></div></div><a class="hero-visual" href="${esc(DESTINATION_URL)}" rel="nofollow sponsored noopener noreferrer"><img src="${offerImage(lang,OFFERS[0])}" width="1672" height="941" alt="${esc(c.offersTitle)}"><span>${esc(c.cta)}${icon('arrow')}</span></a></div></section>`;
   const brandEntity = `<section class="section brand-entity"><div class="shell"><h2>${esc(c.heroTitle)}</h2><p>${esc(c.brandText||c.description)}</p><div class="hero-actions">${external(c.cta)}${link(local(lang,topicPath('login')),c.topicNames.login,'btn btn-outline')}</div></div></section>`;
+  const relatedHub = lang === 'ru' ? `<section class="section brand-entity"><div class="shell"><span class="overline">РУССКОЯЗЫЧНЫЙ СПРАВОЧНИК</span><h2>Меллстрой казино: вход и регистрация</h2><p>Актуальная русскоязычная страница о входе, регистрации, зеркале и мобильной версии Mellstroy Casino.</p><a class="text-link" href="https://xn--e1aifacpnhj.com/ru/ru/ru/ru/ru/ru/ru/ru/ru/ru/ru/ru/ru/ru/ru/">Открыть справочник Меллстрой</a></div></section>` : '';
   const offers = `<section id="offers" class="section offers"><div class="shell"><h2>${esc(c.offersTitle)}</h2>${bannerRow(lang)}</div></section>`;
   const overview = `<section class="section overview"><div class="shell"><span class="overline">${esc(c.overviewTitle)}</span><div class="overview-grid"><h2>${esc(c.overviewTitle)}</h2><p>${esc(c.overviewLead)}</p></div><div class="steps">${c.steps.map(([,title,text])=>`<article><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('')}</div></div></section>`;
   const geoCluster = `<section class="section geo-cluster"><div class="shell"><span class="overline">${esc(geo.market)} / ${esc(geo.currency)}</span><div class="geo-grid"><div><h2>${esc(geo.title)}</h2><p>${esc(geo.lead)}</p></div><article><h3>${esc(c.topicNames.payments)}</h3><p>${esc(geo.check)}</p>${link(local(lang,topicPath('payments')),c.details,'text-link')}</article></div></div></section>`;
@@ -133,7 +134,7 @@ function home(lang) {
   const faq = `<section class="section faq"><div class="shell faq-layout"><div><span class="overline">FAQ</span><h2>${esc(c.faqTitle)}</h2></div><div>${c.faq.map(([q,a])=>`<details><summary>${esc(q)}${icon('plus')}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>`;
   const final = `<section class="final-cta"><div class="shell final-inner"><div><span class="overline">MELLSTROY</span><h2>${esc(c.heroTitle)}</h2></div>${external(c.cta)}</div></section>`;
   const description=c.description;
-  return page(lang,'',c.title,description,hero+brandEntity+offers+overview+geoCluster+games+articles+intent+faq+final,offerImage(lang,OFFERS[0]));
+  return page(lang,'',c.title,description,hero+brandEntity+relatedHub+offers+overview+geoCluster+games+articles+intent+faq+final,offerImage(lang,OFFERS[0]));
 }
 
 function offerPage(lang,offer) {
