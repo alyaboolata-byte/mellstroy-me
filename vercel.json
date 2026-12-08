@@ -4,26 +4,34 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/go/reg", "destination": "https://r1wqqtz.com/?open=register&p=v9fa", "permanent": false },
+    { "source": "/mellstroy", "destination": "/", "permanent": true },
+    { "source": "/mellstroy-oficialnyy-sayt", "destination": "/", "permanent": true },
+    { "source": "/mellstroy-zerkalo", "destination": "/guide/mirror/", "permanent": true },
+    { "source": "/mellstroy-vhod", "destination": "/guide/login/", "permanent": true },
+    { "source": "/mellstroy-registraciya", "destination": "/guide/registration/", "permanent": true },
+    { "source": "/mellstroy-bonus", "destination": "/guide/bonuses/", "permanent": true },
+    { "source": "/mellstroy-promokod", "destination": "/guide/promo/", "permanent": true },
+    { "source": "/mellstroy-igrovye-avtomaty", "destination": "/guide/slots/", "permanent": true },
+    { "source": "/mellstroy-vyvod-deneg", "destination": "/guide/payments/", "permanent": true },
+    { "source": "/mellstroy-prilozhenie", "destination": "/guide/app/", "permanent": true },
+    { "source": "/mellstroy-i-podderzhka", "destination": "/guide/safety/", "permanent": true },
+    { "source": "/dragon-money(.*)", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/journal", "destination": "/" },
+    { "source": "/journal/2014-04/antonov", "destination": "/" },
+    { "source": "/journal/2014-04/shestakov", "destination": "/" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
   ]
