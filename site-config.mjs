@@ -1,6 +1,6 @@
 // Меняй ссылку здесь: все внешние кнопки на всех языках используют один адрес.
-export const SITE_URL = 'https://mellstroy.me';
-export const DESTINATION_URL = 'https://go.apswatchbracelet.com/mellstroy-me';
+export const SITE_URL = 'https://demographia.net';
+export const DESTINATION_URL = 'https://demographia.net/go/reg';
 export const BRAND = 'MELLSTROY';
 
 // Дизайн-макеты бонусов. Публикуй точные условия только после проверки у оператора.
